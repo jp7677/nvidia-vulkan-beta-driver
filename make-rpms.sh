@@ -16,6 +16,7 @@ main() {
         ARCHES=x86_64 sh nvidia-driver/nvidia-generate-tarballs.sh
 
     git submodule foreach '\
+        sed -i "s/Patch[[:digit:]]\+:         https/#Patch:         https/" $name.spec && \
         sed -i "s/Version:.*/Version:${VERSION}/" $name.spec && \
         ln -f -s ../nvidia-driver-${VERSION}-{x86_64,i386}.tar.xz ../nvidia-kmod-common-${VERSION}.tar.xz ../open-gpu-kernel-modules-${VERSION}.tar.gz .'
 

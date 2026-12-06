@@ -11,25 +11,22 @@ You'll need to have `rpmbuild`, `kmodtool` and friends installed on your Fedora 
 ```bash
 git clone --recurse-submodules https://github.com/jp7677/nvidia-vulkan-beta-driver
 cd nvidia-vulkan-beta-driver
-VERSION=595.44.14 ./make-rpms.sh
+VERSION=621.73.03 ./make-rpms.sh
 ```
 
 Installing by running (dry-run):
 
 ```bash
-VERSION=595.44.14;dnf install --allowerasing --assumeno \
-  rpmbuild/RPMS/noarch/nvidia-kmod-common-$VERSION-*.fc44.noarch.rpm \
-  rpmbuild/RPMS/noarch/dkms-nvidia-$VERSION-*.fc44.noarch.rpm \
-  rpmbuild/RPMS/x86_64/nvidia-driver-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/x86_64/nvidia-driver-libs-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/x86_64/nvidia-driver-cuda-libs-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/x86_64/libnvidia-cfg-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/x86_64/libnvidia-gpucomp-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/x86_64/libnvidia-ml-$VERSION-*.fc44.x86_64.rpm \
-  rpmbuild/RPMS/i686/nvidia-driver-libs-$VERSION-*.fc44.i686.rpm \
-  rpmbuild/RPMS/i686/nvidia-driver-cuda-libs-$VERSION-*.fc44.i686.rpm \
-  rpmbuild/RPMS/i686/libnvidia-gpucomp-$VERSION-*.fc44.i686.rpm \
-  rpmbuild/RPMS/i686/libnvidia-ml-$VERSION-*.fc44.i686.rpm
+VERSION=621.73.03;dnf install --allowerasing --assumeno \
+  rpmbuild/RPMS/noarch/nvidia-kmod-common-$VERSION-*.fc45.noarch.rpm \
+  rpmbuild/RPMS/noarch/dkms-nvidia-$VERSION-*.fc45.noarch.rpm \
+  rpmbuild/RPMS/x86_64/nvidia-driver-$VERSION-*.fc45.x86_64.rpm \
+  rpmbuild/RPMS/x86_64/nvidia-driver-common-$VERSION-*.fc45.x86_64.rpm \
+  rpmbuild/RPMS/x86_64/nvidia-driver-libs-$VERSION-*.fc45.x86_64.rpm \
+  rpmbuild/RPMS/x86_64/nvidia-driver-cuda-libs-$VERSION-*.fc45.x86_64.rpm \
+  rpmbuild/RPMS/i686/nvidia-driver-common-$VERSION-*.fc45.i686.rpm \
+  rpmbuild/RPMS/i686/nvidia-driver-libs-$VERSION-*.fc45.i686.rpm \
+  rpmbuild/RPMS/i686/nvidia-driver-cuda-libs-$VERSION-*.fc45.i686.rpm
 ```
 
 Obviously you would need to replace the version number with your prefered version.
@@ -41,26 +38,26 @@ Note that this builds and installs the driver only, there is no control panel or
 Use the following to remove the driver from your system (dry-run):
 
 ```bash
-VERSION=595.44.14;dnf remove --noautoremove --assumeno \
+VERSION=621.73.03;dnf remove --noautoremove --assumeno \
   nvidia-kmod-common-$VERSION \
   dkms-nvidia-$VERSION \
   nvidia-driver-$VERSION \
+  nvidia-driver-common-$VERSION \
   nvidia-driver-libs-$VERSION \
-  nvidia-driver-cuda-libs-$VERSION \
-  libnvidia-cfg-$VERSION \
-  libnvidia-gpucomp-$VERSION \
-  libnvidia-ml-$VERSION
+  nvidia-driver-cuda-libs-$VERSION
 ```
 
 Alternatively use this command to downgrade or upgrade to another version (dry-run):
 
 ```bash
-VERSION=610.57.04;dnf install --assumeno \
+VERSION=620.85.02;dnf install --assumeno \
   nvidia-kmod-common-$VERSION \
   dkms-nvidia-$VERSION \
   nvidia-driver-$VERSION \
+  nvidia-driver-common-$VERSION \
   nvidia-driver-libs-*:$VERSION*.x86_64 \
   nvidia-driver-cuda-libs-*:$VERSION*.x86_64 \
+  nvidia-driver-common-*:$VERSION*.i686 \
   nvidia-driver-libs-*:$VERSION*.i686 \
   nvidia-driver-cuda-libs-*:$VERSION*.i686
 ```
